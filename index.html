@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kawaii Café Wellness - Your Mental Health Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Emergency Quick Access Panel -->
+    <div id="emergency-panel" class="emergency-panel">
+        <button id="emergency-toggle" class="emergency-toggle" aria-label="Emergency Tools">🆘</button>
+        <div id="emergency-tools" class="emergency-tools hidden">
+            <button class="emergency-tool" data-tool="grounding">🌸 5-4-3-2-1</button>
+            <button class="emergency-tool" data-tool="breath">🌬️ Quick Breath</button>
+            <button class="emergency-tool" data-tool="comfort">🐾 Comfort</button>
+            <button class="emergency-tool" data-tool="crisis">🆘 Crisis Help</button>
+        </div>
+    </div>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">🌸 Kawaii Café Wellness 🌸</h1>
+                <p class="app-subtitle">Your cozy space for mental health and growth</p>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="main-nav">
+            <button class="nav-tab active" data-tab="cafe">☕ Café</button>
+            <button class="nav-tab" data-tab="breathing">🫁 Breathe</button>
+            <button class="nav-tab" data-tab="college">🎓 College</button>
+            <button class="nav-tab" data-tab="selfcare">💝 Self-Care</button>
+            <button class="nav-tab" data-tab="social">💬 Social</button>
+            <button class="nav-tab" data-tab="mood">🌙 Mood</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Café Game Section -->
+            <section id="cafe-section" class="content-section active">
+                <div class="cafe-welcome">
+                    <h2>Welcome to your cozy café! 🏮</h2>
+                    <p>Meet adorable customers and practice conversations while earning wellness points!</p>
+                </div>
+                
+                <div class="cafe-stats">
+                    <div class="stat-item">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-label">Happiness</span>
+                        <span class="stat-value" id="happiness-score">100</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">🏆</span>
+                        <span class="stat-label">Achievements</span>
+                        <span class="stat-value" id="achievement-count">3</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-icon">💎</span>
+                        <span class="stat-label">Wellness Points</span>
+                        <span class="stat-value" id="wellness-points">150</span>
+                    </div>
+                </div>
+
+                <div class="customer-area">
+                    <div id="current-customer" class="customer-card">
+                        <div class="customer-avatar">🐼</div>
+                        <div class="customer-info">
+                            <h3 class="customer-name">Luna the Panda</h3>
+                            <p class="customer-mood">Feeling nervous</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dialogue-area">
+                        <div id="customer-dialogue" class="dialogue-bubble">
+                            <p>Um, hi there... Could I maybe have something warm? I'm feeling a bit anxious about my upcoming presentation...</p>
+                        </div>
+                        
+                        <div id="response-options" class="response-options">
+                            <button class="response-btn" data-response="0">Of course! A warm honey tea coming right up. ☕ Want to talk about your presentation?</button>
+                            <button class="response-btn" data-response="1">What's making you feel most anxious about it? 💭</button>
+                            <button class="response-btn" data-response="2">Would you like our special calming blend and some presentation tips? 🌿</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cafe-actions">
+                    <button id="next-customer" class="btn btn--primary">Next Customer 🌸</button>
+                    <button id="customize-cafe" class="btn btn--secondary">Customize Café 🎨</button>
+                </div>
+            </section>
+
+            <!-- Breathing Center Section -->
+            <section id="breathing-section" class="content-section">
+                <div class="section-header">
+                    <h2>🫁 Breathing & Mindfulness Center</h2>
+                    <p>Find your calm with guided breathing exercises</p>
+                </div>
+                
+                <div class="breathing-exercises">
+                    <div class="exercise-card" data-exercise="478">
+                        <div class="exercise-icon">🌸</div>
+                        <h3>4-7-8 Relaxation</h3>
+                        <p>Inhale 4, hold 7, exhale 8 for instant calm</p>
+                        <span class="difficulty beginner">Beginner</span>
+                        <button class="btn btn--primary">Start Session</button>
+                    </div>
+                    
+                    <div class="exercise-card" data-exercise="box">
+                        <div class="exercise-icon">📦</div>
+                        <h3>Box Breathing</h3>
+                        <p>Equal counts for focus and control</p>
+                        <span class="difficulty intermediate">Intermediate</span>
+                        <button class="btn btn--primary">Start Session</button>
+                    </div>
+                    
+                    <div class="exercise-card" data-exercise="triangle">
+                        <div class="exercise-icon">🔺</div>
+                        <h3>Triangle Breath</h3>
+                        <p>Three-part breathing for balance</p>
+                        <span class="difficulty advanced">Advanced</span>
+                        <button class="btn btn--primary">Start Session</button>
+                    </div>
+                </div>
+
+                <div id="breathing-session" class="breathing-session hidden">
+                    <div class="breathing-guide">
+                        <div class="breathing-circle">
+                            <div class="breath-text">Breathe</div>
+                        </div>
+                        <div class="breathing-instructions">
+                            <p id="breath-instruction">Get ready to begin...</p>
+                        </div>
+                        <div class="session-controls">
+                            <button id="start-breathing" class="btn btn--primary">Start</button>
+                            <button id="pause-breathing" class="btn btn--secondary hidden">Pause</button>
+                            <button id="stop-breathing" class="btn btn--outline">Stop</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- College Hub Section -->
+            <section id="college-section" class="content-section">
+                <div class="section-header">
+                    <h2>🎓 College Life Management Hub</h2>
+                    <p>Stay organized and manage your academic journey</p>
+                </div>
+                
+                <div class="college-tools">
+                    <div class="tool-grid">
+                        <div class="tool-card">
+                            <div class="tool-icon">📝</div>
+                            <h3>Assignment Tracker</h3>
+                            <p>Keep track of upcoming deadlines</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <p class="progress-text">3 of 5 assignments completed</p>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">📅</div>
+                            <h3>Study Schedule</h3>
+                            <p>Plan your study sessions effectively</p>
+                            <div class="study-stats">
+                                <span>Today: 2.5 hours completed</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">📊</div>
+                            <h3>Grade Calculator</h3>
+                            <p>Track your academic progress</p>
+                            <div class="gpa-display">
+                                <span class="gpa-label">Current GPA:</span>
+                                <span class="gpa-value">3.7</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <div class="tool-icon">💰</div>
+                            <h3>Budget Planner</h3>
+                            <p>Manage your college expenses</p>
+                            <div class="budget-summary">
+                                <span>Monthly Budget: $450</span>
+                                <span>Remaining: $180</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quick-add">
+                    <h3>Quick Add</h3>
+                    <div class="add-buttons">
+                        <button class="btn btn--secondary">+ Assignment</button>
+                        <button class="btn btn--secondary">+ Study Session</button>
+                        <button class="btn btn--secondary">+ Expense</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Self-Care Kit Section -->
+            <section id="selfcare-section" class="content-section">
+                <div class="section-header">
+                    <h2>💝 Self-Care Essentials Toolkit</h2>
+                    <p>Nurture yourself with daily care routines</p>
+                </div>
+                
+                <div class="selfcare-categories">
+                    <div class="category-card">
+                        <h3>💧 Daily Essentials</h3>
+                        <div class="checklist">
+                            <label class="check-item">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Drink 8 glasses of water
+                            </label>
+                            <label class="check-item">
+                                <input type="checkbox" checked>
+                                <span class="checkmark"></span>
+                                Eat nutritious meals
+                            </label>
+                            <label class="check-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Exercise for 30 minutes
+                            </label>
+                            <label class="check-item">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Get 7-8 hours of sleep
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card">
+                        <h3>🏆 Habit Tracker</h3>
+                        <div class="habit-streaks">
+                            <div class="streak-item">
+                                <span class="habit-name">Meditation</span>
+                                <span class="streak-count">7 days 🔥</span>
+                            </div>
+                            <div class="streak-item">
+                                <span class="habit-name">Journaling</span>
+                                <span class="streak-count">3 days</span>
+                            </div>
+                            <div class="streak-item">
+                                <span class="habit-name">Exercise</span>
+                                <span class="streak-count">12 days 🔥</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card">
+                        <h3>🌈 Mood Boosters</h3>
+                        <div class="mood-boosters">
+                            <button class="mood-boost-btn">🎵 Play happy music</button>
+                            <button class="mood-boost-btn">🌿 Nature sounds</button>
+                            <button class="mood-boost-btn">💕 Positive affirmations</button>
+                            <button class="mood-boost-btn">🐾 Cute animal videos</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Social Practice Section -->
+            <section id="social-section" class="content-section">
+                <div class="section-header">
+                    <h2>💬 Social Anxiety & Communication Practice</h2>
+                    <p>Build confidence in social situations</p>
+                </div>
+                
+                <div class="practice-scenarios">
+                    <div class="scenario-card">
+                        <h3>🙋‍♀️ Asking for Help</h3>
+                        <p>Practice approaching professors and classmates</p>
+                        <button class="btn btn--primary">Start Practice</button>
+                    </div>
+                    
+                    <div class="scenario-card">
+                        <h3>🛡️ Setting Boundaries</h3>
+                        <p>Learn to say no and protect your energy</p>
+                        <button class="btn btn--primary">Start Practice</button>
+                    </div>
+                    
+                    <div class="scenario-card">
+                        <h3>👋 Making Friends</h3>
+                        <p>Navigate social introductions with confidence</p>
+                        <button class="btn btn--primary">Start Practice</button>
+                    </div>
+                    
+                    <div class="scenario-card">
+                        <h3>🗣️ Public Speaking</h3>
+                        <p>Overcome presentation anxiety step by step</p>
+                        <button class="btn btn--primary">Start Practice</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mood Tracking Section -->
+            <section id="mood-section" class="content-section">
+                <div class="section-header">
+                    <h2>🌙 Mood & Mental Health Tracking</h2>
+                    <p>Track your emotional journey and find patterns</p>
+                </div>
+                
+                <div class="mood-tracker">
+                    <div class="mood-today">
+                        <h3>How are you feeling today?</h3>
+                        <div class="mood-options">
+                            <button class="mood-btn" data-mood="amazing">🤩 Amazing</button>
+                            <button class="mood-btn" data-mood="good">😊 Good</button>
+                            <button class="mood-btn" data-mood="okay">😐 Okay</button>
+                            <button class="mood-btn" data-mood="down">😔 Down</button>
+                            <button class="mood-btn" data-mood="struggling">😰 Struggling</button>
+                        </div>
+                    </div>
+                    
+                    <div class="mood-chart">
+                        <h3>Your Mood This Week</h3>
+                        <div class="chart-placeholder">
+                            <div class="mood-bars">
+                                <div class="mood-bar" style="height: 80%"><span>Mon</span></div>
+                                <div class="mood-bar" style="height: 60%"><span>Tue</span></div>
+                                <div class="mood-bar" style="height: 70%"><span>Wed</span></div>
+                                <div class="mood-bar" style="height: 90%"><span>Thu</span></div>
+                                <div class="mood-bar" style="height: 75%"><span>Fri</span></div>
+                                <div class="mood-bar" style="height: 85%"><span>Sat</span></div>
+                                <div class="mood-bar" style="height: 65%"><span>Sun</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gratitude-journal">
+                        <h3>📝 Gratitude Journal</h3>
+                        <textarea class="form-control" placeholder="What are you grateful for today?"></textarea>
+                        <button class="btn btn--primary">Save Entry</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Emergency Modal -->
+        <div id="emergency-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="emergency-title">Emergency Tool</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="emergency-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Designed by Kavya Sharma - Crafted with precision to match human behavioral patterns and emotional needs, creating a safe digital space where technology meets empathy.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
